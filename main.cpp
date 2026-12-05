@@ -1,13 +1,13 @@
-# include <bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
 class Expenses {
     struct Expenses {
         int id;
         long long amount;
-        String category;
-        String Description;
-        String Date;
+        string category;
+        string Description;
+        string Date;
     }
 
     void input() {
@@ -29,7 +29,7 @@ class Expenses {
         add_expenses(id, amount, category, Description, Date);
     }
 
-    void add_expenses(int id, long long amount, String category, String Description, String Date) {
+    void add_expenses(int id, long long amount, string category, string Description, string Date) {
         Expenses.id = id;
         Expenses.amount = amount;
         Expenses.category = category;
