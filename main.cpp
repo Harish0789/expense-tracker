@@ -2,13 +2,13 @@
 using namespace std;
 
 class Expenses {
-    struct Expenses {
-        int id;
-        long long amount;
-        string category;
-        string Description;
-        string Date;
-    }
+    int id;
+    long long amount;
+    string category;
+    string Description;
+    string Date;
+
+    public:
 
     void input() {
         cout<<"Enter the id: ";
@@ -30,15 +30,19 @@ class Expenses {
     }
 
     void add_expenses(int id, long long amount, string category, string Description, string Date) {
-        Expenses.id = id;
-        Expenses.amount = amount;
-        Expenses.category = category;
-        Expenses.Description = Description;
-        Expenses.Date = Date;
+        this->id = id;
+        this->amount = amount;
+        this->category = category;
+        this->Description = Description;
+        this->Date = Date;
+
+        cout << "Expense Added Successfully!" << endl;
     }
-}
+};
 
 int main() {
+
+    vector<Expenses> expenseList;
     int o = 1;
     while (o) {
     
@@ -63,6 +67,7 @@ int main() {
         case 1: {
             Expenses e;
             e.input();
+            expenseList.push_back(e);
             break;
         }
         
