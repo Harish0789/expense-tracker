@@ -1,6 +1,43 @@
 # include <bits/stdc++.h>
 using namespace std;
 
+class Expenses {
+    struct Expenses {
+        int id;
+        long long amount;
+        String category;
+        String Description;
+        String Date;
+    }
+
+    void input() {
+        cout<<"Enter the id: ";
+        cin>>id;
+
+        cout<<"Enter the amount: ";
+        cin>>amount;
+
+        cout<<"Enter the category: ";
+        cin>>category;
+
+        cout<<"Enter the Description: ";
+        cin>>Description;
+
+        cout<<"Enter the Date: ";
+        cin>>Date;
+
+        add_expenses(id, amount, category, Description, Date);
+    }
+
+    void add_expenses(int id, long long amount, String category, String Description, String Date) {
+        Expenses.id = id;
+        Expenses.amount = amount;
+        Expenses.category = category;
+        Expenses.Description = Description;
+        Expenses.Date = Date;
+    }
+}
+
 int main() {
     int o = 1;
     while (o) {
@@ -24,7 +61,8 @@ int main() {
         switch (choice)
         {
         case 1: {
-            cout<<"Add Expense selected."<<endl;
+            Expenses e;
+            e.input();
             break;
         }
         
