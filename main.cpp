@@ -11,29 +11,30 @@ class Expenses {
     public:
 
     void input() {
+        string amounts;
         cout<<"Enter the id: ";
         cin>>id;
 
         cout<<"Enter the amount: ";
-        cin>>amount;
+        cin>>amounts;
 
         cout<<"Enter the category: ";
         cin>>category;
 
         cin.ignore();
-        
+
         cout<<"Enter the Description: ";
         getline(cin, Description);
 
         cout<<"Enter the Date: ";
         cin>>Date;
 
-        add_expenses(id, amount, category, Description, Date);
+        add_expenses(id, amounts, category, Description, Date);
     }
 
-    void add_expenses(int id, long long amount, string category, string Description, string Date) {
+    void add_expenses(int id, string amounts, string category, string Description, string Date) {
         this->id = id;
-        this->amount = amount;
+        convert_amount(amounts);
         this->category = category;
         this->Description = Description;
         this->Date = Date;
@@ -43,8 +44,25 @@ class Expenses {
         cout << "Expense Added Successfully!" << endl;
         cout<<""<<endl;
         cout<<"Expense ID: "<<id<<endl;
+        cout<<amount<<endl;
+    }
+
+    void convert_amount(string amounts) {
+        size_t decimal_point = amounts.find('.');
+        if(decimal_point == string::npos) {
+            this->amount = stoi(amounts)*100;
+            return;
+        }
+        string rupees = amounts.substr(0, decimal_point);
+        string paise = amounts.substr(decimal_point+1, 2);
+        if(amounts.length()-decimal_point-1 == 1) {
+            this->amount = stoi(rupees)*100 + stoi(paise)*10;
+            return;
+        }
+        this->amount = stoi(rupees)*100 + stoi(paise);
     }
 };
+
 
 int main() {
 
@@ -111,12 +129,19 @@ int main() {
             break;
         }
             
-        default:
+        case 7: {
             cout<<"Thank you for using Expense Tracker!"<<endl;
             o = 0;
             break;
         }
+
+
+        default : {
+            cout<<"Invalid choice, Please Try Again!!";
+            break;
+        }
     
+        }
     }
     return 0;
 }
