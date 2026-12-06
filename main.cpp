@@ -20,8 +20,10 @@ class Expenses {
         cout<<"Enter the category: ";
         cin>>category;
 
+        cin.ignore();
+        
         cout<<"Enter the Description: ";
-        cin>>Description;
+        getline(cin, Description);
 
         cout<<"Enter the Date: ";
         cin>>Date;
