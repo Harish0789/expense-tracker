@@ -1,4 +1,4 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
 
 class Expenses {
@@ -36,7 +36,11 @@ class Expenses {
         this->Description = Description;
         this->Date = Date;
 
+        cout<<""<<endl;
+        cout<<""<<endl;
         cout << "Expense Added Successfully!" << endl;
+        cout<<""<<endl;
+        cout<<"Expense ID: "<<id<<endl;
     }
 };
 
@@ -44,11 +48,12 @@ int main() {
 
     vector<Expenses> expenseList;
     int o = 1;
+    cout<<"==============";
+    cout<<"Personal Expense Tracker";
+    cout<<"=============="<<endl;
     while (o) {
-    
-        cout<<"==============";
-        cout<<"Personal Expense Tracker";
-        cout<<"=============="<<endl;
+        cout<<""<<endl;
+        cout<<""<<endl;
 
         cout<<"1. Add Expense"<<endl;
         cout<<"2. View All Expenses"<<endl;
@@ -58,16 +63,24 @@ int main() {
         cout<<"6. Manage Budget"<<endl;
         cout<<"7. Exit"<<endl;
 
+        cout<<""<<endl;
+
         int choice;
         cout<<"Enter your choice: ";
         cin>>choice;
+        cout<<""<<endl;
+        cout<<""<<endl;
 
         switch (choice)
         {
         case 1: {
+            cout<<"======Add Expense====="<<endl;
+            cout<<""<<endl;
             Expenses e;
             e.input();
             expenseList.push_back(e);
+            cout<<""<<endl;
+            cout<<"---------------------------"<<endl;
             break;
         }
         
